@@ -18,7 +18,17 @@ Harness resolves the committed [catalog](templater-library.toml) with its versio
 
 Fork the library in Harness for a private copy, or fork this repository on GitHub and add the fork as your own Project. Edit a Rust starter in `starters/<id>/`. Use `templater-library.toml` to rename catalog entries or set their default components. Commit the changes before previewing. Harness reads the committed catalog and applies overrides to paths owned by the selected recipe. A preview is tied to that commit, so a newer commit requires a new preview.
 
-Try editing `starters/rust-cli/.agents/skills/rust-cli/SKILL.md` to spell out your CLI conventions. Commit it, generate a Rust CLI project, and open the same path in the generated project. The project keeps its original template commit and file hashes in `.harness/template.json`.
+In Harness builds with template authoring, **Code → Save as template** captures an existing Project's committed files and check into a private library. In **Templates**, **Add repo skill** commits a new skill and **Test starter** runs the selected composition in an isolated Strategy trial. The trial keeps its result with the template version.
+
+Use Git to add another starter file or declare an optional component. For example, append this to the Rust CLI starter's catalog entry and put the files under `components/rust-cli/examples/`:
+
+```toml
+[[starters.extensions]]
+id = "examples"
+label = "Examples"
+```
+
+Generated projects record their source template commit and file hashes in `.harness/template.json`. Open **Template updates** in Code to review later changes from the source library. Harness carries upstream edits to untouched paths and reports paths that also changed in the project. Local generated repositories can apply the reviewed branch from Code.
 
 Each Rust starter also runs independently:
 
