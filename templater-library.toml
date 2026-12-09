@@ -1,0 +1,34 @@
+[[starters]]
+id = "rust-library"
+title = "Rust library"
+recipe = "library@2"
+
+[[starters]]
+id = "rust-cli"
+title = "Rust CLI"
+recipe = "cli@2"
+
+[[starters]]
+id = "rust-axum"
+title = "Rust + Axum"
+recipe = "http@2"
+
+[[starters]]
+id = "python-batch"
+title = "Python batch job"
+recipe = "batch@1"
+
+[[starters]]
+id = "web"
+title = "Web app"
+recipe = "web@1"
+
+[[starters]]
+id = "mobile"
+title = "iOS and Android app"
+recipe = "mobile@2"
+
+[[starters]]
+id = "desktop"
+title = "Desktop app"
+recipe = "desktop@2"
