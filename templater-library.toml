@@ -37,7 +37,7 @@ recipe = "desktop@2"
 id = "harness-talos"
 title = "Hosted Harness on Talos"
 components = ["ci-runner"]
-check = { program = "python3", args = ["verify.py"], timeout_seconds = 120 }
+check = { program = "/bin/sh", args = ["check.sh"], timeout_seconds = 120 }
 
 [[starters.extensions]]
 id = "ci-runner"
