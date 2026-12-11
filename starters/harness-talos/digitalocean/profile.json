@@ -1,0 +1,20 @@
+{
+  "name": "harness-do",
+  "region": "ams3",
+  "talos": "v1.13.7",
+  "kubernetes": "1.35.4",
+  "imageAsset": "digital-ocean-amd64.raw.gz",
+  "apiLoadBalancer": {
+    "entryPort": 443,
+    "targetPort": 6443,
+    "protocol": "tcp"
+  },
+  "roles": {
+    "controlplane": 3,
+    "services": 1,
+    "tenants": 1,
+    "ci": 1
+  },
+  "storageClass": "harness-do-retain",
+  "ingressClass": "traefik"
+}

@@ -4,6 +4,7 @@ Fork and adapt verified starting repositories for Rust libraries, command-line t
 
 | Starter | Included |
 | --- | --- |
+| [Hosted Harness on Talos](starters/harness-talos) | DigitalOcean Talos machine configurations, retained state, controller and funds staging, and a dedicated CI component. Tenant execution requires the Kubernetes broker backend. |
 | [Rust library](starters/rust-library) | A reusable crate and a Rust repo skill |
 | [Rust CLI](starters/rust-cli) | A library-backed binary, executable tests, and a CLI skill |
 | [Rust + Axum](starters/rust-axum) | A router, HTTP contract tests, a service skill, and optional container and Kubernetes files |

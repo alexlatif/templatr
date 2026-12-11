@@ -1,0 +1,6 @@
+# Replace both target fields with independently checked DigitalOcean identities.
+# Ship refuses this fragment with these unbound values.
+[runner_scale_sets.sets.ci-harness]
+release = "arc-ci-harness"
+values = {path = "platform/vendor/arc-runner-ci-harness.values.yaml"}
+target = {kubeconfig = "REQUIRED_ABSOLUTE_DO_KUBECONFIG", cluster_uid = "REQUIRED_DO_KUBE_SYSTEM_UUID"}

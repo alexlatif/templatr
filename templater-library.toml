@@ -32,3 +32,13 @@ recipe = "mobile@2"
 id = "desktop"
 title = "Desktop app"
 recipe = "desktop@2"
+
+[[starters]]
+id = "harness-talos"
+title = "Hosted Harness on Talos"
+components = ["ci-runner"]
+check = { program = "/bin/sh", args = ["check.sh"], timeout_seconds = 120 }
+
+[[starters.extensions]]
+id = "ci-runner"
+label = "Dedicated Harness CI runner"

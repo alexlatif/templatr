@@ -1,0 +1,18 @@
+runtime:
+  enabled: false
+  controllerImage: ""
+  fundsImage: ""
+  controllerSecret: ""
+  fundsSecret: ""
+storage:
+  class: harness-do-retain
+  controller: 10Gi
+  broker: 10Gi
+  funds: 10Gi
+edge:
+  enabled: false
+  hostname: ""
+  tenantDomain: ""
+  tlsSecret: ""
+  service: harness-edge
+  port: 8080
