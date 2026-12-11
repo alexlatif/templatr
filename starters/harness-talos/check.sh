@@ -10,6 +10,7 @@ fi
 [ -n "$helm_bin" ] || { echo "Install Helm to run the hosting check" >&2; exit 1; }
 test -s ci/runner.values.yaml
 test -s ci/ship.registry.toml
+python3 protocol/verify.py self-test
 "$helm_bin" lint hosting
 ref=example.invalid/harness@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 "$helm_bin" template harness hosting -n harness-system \
