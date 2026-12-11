@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "storage": {
+      "type": "object",
+      "required": [
+        "class",
+        "controller",
+        "broker",
+        "funds"
+      ],
+      "properties": {
+        "class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controller": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(Gi|Ti)$"
+        },
+        "broker": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(Gi|Ti)$"
+        },
+        "funds": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(Gi|Ti)$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "hostname",
+        "tenantDomain",
+        "tlsSecret",
+        "service",
+        "port"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "tenantDomain": {
+          "type": "string"
+        },
+        "tlsSecret": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string",
+          "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$",
+          "maxLength": 63
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "controllerImage": {
+          "type": "string"
+        },
+        "fundsImage": {
+          "type": "string"
+        },
+        "controllerSecret": {
+          "type": "string"
+        },
+        "fundsSecret": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "enabled",
+        "controllerImage",
+        "fundsImage",
+        "controllerSecret",
+        "fundsSecret"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "storage",
+    "edge",
+    "runtime"
+  ],
+  "additionalProperties": false
+}

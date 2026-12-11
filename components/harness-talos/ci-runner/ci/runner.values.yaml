@@ -1,0 +1,35 @@
+# Repository-scoped source verification on the commissioned Talos CI pool.
+githubConfigUrl: https://github.com/alexlatif/harness
+githubConfigSecret: arc-github-token
+runnerScaleSetName: ci-harness
+scaleSetLabels: [ci-harness]
+minRunners: 0
+maxRunners: 1
+template:
+  spec:
+    automountServiceAccountToken: false
+    nodeSelector:
+      ci.neurali.ai/enabled: "true"
+    tolerations:
+      - key: node.neurali.ai/purpose
+        operator: Equal
+        value: ci
+        effect: NoSchedule
+    imagePullSecrets:
+      - name: ghcr-pull
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1001
+      runAsGroup: 1001
+      fsGroup: 1001
+      seccompProfile: {type: RuntimeDefault}
+    containers:
+      - name: runner
+        image: ghcr.io/alexlatif/arc-ship-runner@sha256:a8a6d81d3d30c37ffb7e062f1096b0a97b00556537b98e6eafc4067861dad84f
+        command: [/home/runner/run.sh]
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+        resources:
+          requests: {cpu: "1", memory: 512Mi, ephemeral-storage: 1Gi}
+          limits: {cpu: "2", memory: 1Gi, ephemeral-storage: 2Gi}

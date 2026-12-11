@@ -1,0 +1,19 @@
+{{- range $component := list "controller" "broker" "funds" }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $.Release.Name }}-{{ $component }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+    app.kubernetes.io/component: {{ $component }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  storageClassName: {{ required "Set storage.class to the retained CSI class" $.Values.storage.class | quote }}
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: {{ index $.Values.storage $component | quote }}
+{{- end }}

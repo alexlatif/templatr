@@ -1,0 +1,6 @@
+machine:
+  nodeLabels:
+    node.neurali.ai/pool: tenants
+  kubelet:
+    extraArgs:
+      register-with-taints: node.neurali.ai/purpose=tenant:NoSchedule

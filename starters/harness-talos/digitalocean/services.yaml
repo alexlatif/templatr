@@ -1,0 +1,3 @@
+machine:
+  nodeLabels:
+    node.neurali.ai/pool: services

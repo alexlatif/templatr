@@ -1,0 +1,18 @@
+# Dedicated ingress LB. The Kubernetes API uses a separate TCP LB.
+deployment:
+  replicas: 2
+hostNetwork: false
+service:
+  type: LoadBalancer
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+  name: traefik
+nodeSelector:
+  node.neurali.ai/pool: services
+ports:
+  web:
+    redirections:
+      entryPoint: {to: websecure, scheme: https, permanent: true}
+  websecure:
+    tls: {enabled: true}

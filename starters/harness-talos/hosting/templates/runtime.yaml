@@ -1,0 +1,120 @@
+{{- if .Values.runtime.enabled }}
+{{- $controller := required "Supply the qualified controller image" .Values.runtime.controllerImage }}
+{{- $funds := required "Supply the qualified funds image" .Values.runtime.fundsImage }}
+{{- range $ref := list $controller $funds }}
+{{- if not (regexMatch "^[^@ ]+@sha256:[0-9a-f]{64}$" $ref) }}{{ fail "Runtime images must be pinned by digest" }}{{ end }}
+{{- end }}
+{{- $cs := required "controller configuration Secret required" .Values.runtime.controllerSecret }}
+{{- $fs := required "authority configuration Secret required" .Values.runtime.fundsSecret }}
+{{- if eq $cs $fs }}{{ fail "Controller and authority must use separate Secret projections" }}{{ end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-prepare
+  namespace: {{ .Release.Namespace }}
+data:
+  prepare.py: |
+{{ .Files.Get "files/prepare.py" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-control
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: control}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: control}
+      annotations:
+        harness.neurali.ai/prepare-hash: {{ .Files.Get "files/prepare.py" | sha256sum | quote }}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {node.neurali.ai/pool: services}
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 22000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        {{- range $part := list "controller" "funds" }}
+        {{- $isCtrl := eq $part "controller" }}
+        - name: prepare-{{ $part }}
+          image: {{ ternary $controller $funds $isCtrl | quote }}
+          command: ["/usr/bin/python3", "/program/prepare.py"]
+          securityContext:
+            runAsUser: {{ ternary 22001 22002 $isCtrl }}
+            runAsGroup: {{ ternary 22001 22002 $isCtrl }}
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 250m, memory: 96Mi}
+          volumeMounts:
+            - {name: prepare, mountPath: /program, readOnly: true}
+            - {name: {{ $part }}-state, mountPath: /volume}
+            - {name: {{ $part }}-projected, mountPath: /projected, readOnly: true}
+            - {name: {{ $part }}-private, mountPath: /runtime-config}
+        {{- end }}
+      containers:
+        - name: controller
+          image: {{ $controller | quote }}
+          command: ["/opt/harness/bin/harness", "serve", "--dev", "--state", "/var/lib/harness/state", "--web", "/opt/harness/web", "--hound", "/opt/harness/bin/hound-stdio", "--port", "4177"]
+          env:
+            - {name: HOME, value: /var/lib/harness}
+            - {name: HARNESS_FUNDS_IDENTITY_CONFIG, value: /etc/harness-private/identity.json}
+          volumeMounts:
+            - {name: controller-state, mountPath: /var/lib/harness, subPath: private}
+            - {name: controller-private, mountPath: /etc/harness-private, subPath: private, readOnly: true}
+            - {name: controller-tmp, mountPath: /tmp}
+          securityContext:
+            runAsUser: 22001
+            runAsGroup: 22001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources: {requests: {cpu: 250m, memory: 512Mi}, limits: {cpu: "2", memory: 2Gi}}
+          readinessProbe:
+            exec:
+              command: ["/usr/bin/python3", "-c", "import json,sys,urllib.request; sys.exit(json.load(urllib.request.urlopen('http://127.0.0.1:4177/health',timeout=2)).get('ready') is not True)"]
+            timeoutSeconds: 4
+            periodSeconds: 10
+        - name: funds
+          image: {{ $funds | quote }}
+          command: ["/opt/harness/bin/harness-authority", "serve", "--config", "/etc/harness-private/authority.json"]
+          env:
+            - {name: HOME, value: /var/lib/harness-authority}
+          volumeMounts:
+            - {name: funds-state, mountPath: /var/lib/harness-authority, subPath: private}
+            - {name: funds-private, mountPath: /etc/harness-private, subPath: private, readOnly: true}
+            - {name: funds-tmp, mountPath: /tmp}
+          securityContext:
+            runAsUser: 22002
+            runAsGroup: 22002
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {cpu: "1", memory: 1Gi}}
+          readinessProbe:
+            exec:
+              command: ["/usr/bin/python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4390/health',timeout=2).close()"]
+            timeoutSeconds: 4
+            periodSeconds: 10
+      volumes:
+        - name: prepare
+          configMap: {name: {{ .Release.Name }}-prepare}
+        {{- range $part := list "controller" "funds" }}
+        - name: {{ $part }}-state
+          persistentVolumeClaim: {claimName: {{ $.Release.Name }}-{{ $part }}}
+        - name: {{ $part }}-projected
+          secret: {secretName: {{ ternary $cs $fs (eq $part "controller") | quote }}, defaultMode: 0440}
+        - name: {{ $part }}-private
+          emptyDir: {medium: Memory, sizeLimit: 2Mi}
+        - name: {{ $part }}-tmp
+          emptyDir: {sizeLimit: 256Mi}
+        {{- end }}
+{{- end }}

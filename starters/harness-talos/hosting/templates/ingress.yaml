@@ -1,0 +1,30 @@
+{{- if .Values.edge.enabled }}
+{{- $host := required "edge.hostname is required" .Values.edge.hostname }}
+{{- $domain := required "edge.tenantDomain is required" .Values.edge.tenantDomain }}
+{{- $secret := required "edge.tlsSecret must cover the controller and tenant wildcard" .Values.edge.tlsSecret }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [{{ $host | quote }}, {{ printf "*.%s" $domain | quote }}]
+      secretName: {{ $secret | quote }}
+  rules:
+    {{- range $route := list $host (printf "*.%s" $domain) }}
+    - host: {{ $route | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $.Values.edge.service }}
+                port: {number: {{ $.Values.edge.port }}}
+    {{- end }}
+{{- end }}

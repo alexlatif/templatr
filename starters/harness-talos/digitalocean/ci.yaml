@@ -1,0 +1,7 @@
+machine:
+  nodeLabels:
+    node.neurali.ai/pool: ci
+    ci.neurali.ai/enabled: "true"
+  kubelet:
+    extraArgs:
+      register-with-taints: node.neurali.ai/purpose=ci:NoSchedule
