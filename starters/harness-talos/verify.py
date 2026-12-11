@@ -19,6 +19,7 @@ def render(*overrides):
     command = ["helm", "template", "harness", str(ROOT / "hosting"), "--namespace", "harness-system"]
     return list(yaml.safe_load_all(subprocess.check_output(command + list(overrides), text=True)))
 
+subprocess.run([sys.executable, str(ROOT / "protocol/verify.py"), "self-test"], check=True)
 profile = json.loads((ROOT / "digitalocean/profile.json").read_text())
 storage = load_yaml("platform/storage.yaml")
 require(storage["provisioner"] == "dobs.csi.digitalocean.com" and storage["reclaimPolicy"] == "Retain"

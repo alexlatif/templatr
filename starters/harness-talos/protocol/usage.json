@@ -1,0 +1,9 @@
+{
+  "schema": "harness.check-meta/v1",
+  "title": "Verify catalog usage and replay",
+  "instructions": "Check that one permitted resolution yields one usage receipt, retries replay it, conflicting requests fail and revocation blocks further resolution.",
+  "script": "verify.py",
+  "args": [
+    "usage"
+  ]
+}

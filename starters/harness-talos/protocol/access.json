@@ -1,0 +1,9 @@
+{
+  "schema": "harness.check-meta/v1",
+  "title": "Verify public, private and shared releases",
+  "instructions": "Check the controller evidence committed beside this Meta. Verify discovery, exact resolution and revocation as the publisher, recipient and unrelated account.",
+  "script": "verify.py",
+  "args": [
+    "access"
+  ]
+}

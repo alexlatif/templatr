@@ -55,6 +55,10 @@ With both Secret names set in values, enable `runtime.enabled`. Each container m
 
 The default-deny policies are the start of the platform binding. The backend delivery must supply and test its explicit ingress and egress rules. For private filesystem inputs, stage regular files with the consuming UID and expected modes. Native credentials checks reject unsafe ancestors and symlink-based projections. Source and operational contracts are in Harness's `workspace_broker.rs`, `http/shared_workspace_http.rs`, `docs/shared-compute-pool.md` and `docs/account-funds.md`, and Ship's `docs/harness-native-release.md`.
 
+## Catalog access and usage
+
+The generated Project includes [two reusable Harness check Metas and a staging capture tool](protocol/README.md). Use them to qualify public, private and shared releases and verify replayable usage receipts on the candidate controller.
+
 ## GUI qualification
 
 Use disposable staging accounts A and B on the candidate. Start at one browser tab, then three concurrent tabs per wave. Record the click or reload timestamp, the first visible data-bearing control, failures and cold starts separately. Stop a wave on a failed readiness check. Verify public sign-in, a provisioned tenant entering its own workspace, opening Strategy and Agents, and creating a project from a starter. Check a second tenant in an independent signed-in session. Confirm account-specific access and a bounded test-funded Plan's reservation, settlement and replay in the ledger. Repeat the workload after replacing the controller Pod and one tenant Pod. Retain the serving image identity, workspace and Job identities and browser samples in the release evidence. Production funds, public DNS cutover and cloud purchases require their own operator decisions.

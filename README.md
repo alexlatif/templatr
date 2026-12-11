@@ -9,6 +9,8 @@ Fork and adapt verified starting repositories for Rust libraries, command-line t
 | [Rust CLI](starters/rust-cli) | A library-backed binary, executable tests, and a CLI skill |
 | [Rust + Axum](starters/rust-axum) | A router, HTTP contract tests, a service skill, and optional container and Kubernetes files |
 
+The hosted starter includes [catalog access and usage Metas](starters/harness-talos/protocol/README.md) for templates and tools. The [Harness protocol README](https://github.com/alexlatif/harness/blob/prod/docs/protocol/catalog/README.md) defines the application contract.
+
 ## Use it in Harness
 
 In a Harness build with **Code → Templates**, add an owned checkout of this repository as a Project and open **Templates**. Choose a starter, review its files and first check, then click **Use template**. Harness creates a local Git project and a **Verify the starter** Plan. A new workspace on a compatible build can also use its bundled Templater project when offline.
