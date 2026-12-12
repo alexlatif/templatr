@@ -16,6 +16,8 @@ Fork and adapt verified starting repositories for web, mobile, desktop, batch an
 
 Open **Projects → Use a template** in Harness. Choose the type of app, a language and the layers you want. Generate the spec to review the repository and name the project.
 
+For a full-stack web app, choose **Web → Rust → Framework → Axum**, then **Browser client → React → Vite**. The [example spec](examples/axum-react-vite.toml) creates the Rust service at the root and a React client under `web/`. Vite forwards the client’s requests to Axum.
+
 The [examples](examples) work with a Harness build that supports `stack@2`. Each is a complete, editable spec. Pick [Go HTTP](examples/web-service.toml), [Tkinter checklist](examples/desktop-checklist.toml), [SwiftUI counter](examples/mobile-counter.toml), [browser counter](examples/browser-counter.toml), or [scientific notebook](examples/science-notebook.toml).
 
 ```sh

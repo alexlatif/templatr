@@ -1,0 +1,12 @@
+recipe = "stack@2"
+components = []
+
+[stack]
+name = "lumen-web"
+platform = "Web"
+language = "Rust"
+layers = [
+  ["Framework", "Axum"],
+  ["Browser client", "React"],
+  ["Browser client", "React", "Vite"],
+]
