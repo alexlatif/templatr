@@ -1,0 +1,8 @@
+recipe = "stack@2"
+components = []
+
+[stack]
+name = "desktop-checklist"
+platform = "Desktop"
+language = "Python"
+layers = [["Framework", "Tkinter"]]

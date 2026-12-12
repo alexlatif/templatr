@@ -1,0 +1,8 @@
+recipe = "stack@2"
+components = []
+
+[stack]
+name = "mobile-counter"
+platform = "Mobile"
+language = "Swift"
+layers = [["Framework", "SwiftUI"]]

@@ -1,0 +1,8 @@
+recipe = "stack@2"
+components = []
+
+[stack]
+name = "browser-counter"
+platform = "Web"
+language = "TypeScript"
+layers = []

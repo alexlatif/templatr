@@ -1,0 +1,7 @@
+{
+  "name": "starter-desktop",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {"start": "electron .", "test": "node --check main.cjs"},
+  "devDependencies": {"electron": "45.6.1"}
+}
