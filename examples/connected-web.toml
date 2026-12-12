@@ -1,0 +1,12 @@
+recipe = "stack@3"
+components = []
+
+[stack]
+name = "connected-web"
+platform = "Web"
+language = "Rust"
+layers = [
+  ["Framework", "Axum"],
+  ["Browser client", "React"],
+  ["Browser client", "React", "Vite"],
+]
