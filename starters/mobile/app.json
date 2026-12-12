@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Mobile starter",
+    "slug": "starter-mobile",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "ios": {"bundleIdentifier": "com.example.harnessstarter"},
+    "android": {"package": "com.example.harnessstarter"}
+  }
+}
